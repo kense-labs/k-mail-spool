@@ -1,4 +1,4 @@
-namespace core;
+namespace mail_spool_core;
 import std;
 
 fn calc_delay(base_sec: i64, attempts: i64, max_delay: i64) -> i64 {

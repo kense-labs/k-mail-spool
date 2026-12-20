@@ -1,6 +1,6 @@
 namespace mail_spool;
 import std;
-import .internal.core;
+import .internal.mail_spool_core;
 
 struct SpoolDecision {
     ok:           bool = false,
@@ -36,7 +36,7 @@ fn queue_mail(
     if attempts + 1 >= max_attempts {
         return SpoolDecision { ok: false, rc: 3, requeued: false, dead_letter: true, .. };
     }
-    let delay = core::calc_delay(base_delay_sec, attempts, 3600);
+    let delay = mail_spool_core::calc_delay(base_delay_sec, attempts, 3600);
     let next_at = now_sec + delay;
     let max_deadline = enqueued_at + max_age_sec;
     if next_at > max_deadline {
