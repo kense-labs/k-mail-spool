@@ -19,5 +19,15 @@ fn main() {
     // 03: isolated replay
     let r3 = mail_spool::queue_mail(false, 2, 4, 0, 100, 500, 50);
     assert(r3.ok && r3.next_try_sec == 300);
+    // diagnostic coverage
+    assert(mail_spool::spool_diagnostic(0) == "ok");
+    assert(mail_spool::spool_diagnostic(1) == "invalid_spool_parameters");
+    assert(mail_spool::spool_diagnostic(2) == "permanent_failure_dead_letter");
+    assert(mail_spool::spool_diagnostic(3) == "spool_retries_or_lifetime_expired");
+    assert(mail_spool::spool_diagnostic(99) == "unknown_spool_error");
+    assert(mail_spool::spool_diagnostic(-1) == "unknown_spool_error");
+    // edge coverage
+    let e0 = mail_spool::queue_mail(false, -1, 4, 100, 100, 300, 60);
+    assert(!e0.ok && e0.rc == 1 && mail_spool::spool_diagnostic(e0.rc) == "invalid_spool_parameters");
     print("E2E OK");
 }
