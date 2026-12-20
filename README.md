@@ -1,6 +1,6 @@
 # k-mail-spool
 
-K0538 · 邮件排队退避 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0538 · 邮件排队退避 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 邮件队列退避调度：按指数退避排程临时失败邮件，永久错误或超过最大存活时间/次数则直接转入死信退信。
 
@@ -11,7 +11,7 @@ K0538 · 邮件排队退避 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import mail_spool;`：
 
 ```sh
-k add kense-labs/k-mail-spool --version "^0.1.0"
+k add kense-labs/k-mail-spool --version "^0.1.1"
 k lock
 k audit
 ```
