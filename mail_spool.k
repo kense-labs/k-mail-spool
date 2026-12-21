@@ -10,7 +10,7 @@ struct SpoolDecision {
     dead_letter:  bool = false,
 }
 
-fn spool_diagnostic(rc: i64) -> const u8[:] {
+inline fn spool_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_spool_parameters"; }
     if rc == 2 { return "permanent_failure_dead_letter"; }
@@ -18,7 +18,7 @@ fn spool_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_spool_error";
 }
 
-fn queue_mail(
+inline fn queue_mail(
     permanent_err:  bool,
     attempts:       i64,
     max_attempts:   i64,

@@ -1,7 +1,7 @@
 namespace mail_spool_core;
 import std;
 
-fn calc_delay(base_sec: i64, attempts: i64, max_delay: i64) -> i64 {
+inline fn calc_delay(base_sec: i64, attempts: i64, max_delay: i64) -> i64 {
     var d = base_sec;
     var k = attempts;
     while k > 0 && d < max_delay {
